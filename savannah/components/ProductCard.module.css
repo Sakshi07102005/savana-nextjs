@@ -1,0 +1,122 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.card:hover { transform: translateY(-4px); }
+
+.imageWrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  background: var(--cream);
+  margin-bottom: 14px;
+}
+
+.image {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.card:hover .image { transform: scale(1.05); }
+
+.badge {
+  position: absolute;
+  top: 14px; left: 14px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  font-weight: 500;
+}
+.badgeSale { background: var(--gold); color: #fff; }
+.badgeNew  { background: var(--brown); color: #fff; }
+
+.actions {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  display: flex;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.card:hover .actions { transform: translateY(0); }
+
+.cartBtn {
+  flex: 1;
+  padding: 13px 8px;
+  background: var(--brown);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: background 0.2s;
+  cursor: pointer;
+  border: none;
+}
+.cartBtn:hover { background: var(--charcoal); }
+
+.wishBtn {
+  width: 46px;
+  background: rgba(255,255,255,0.93);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, color 0.2s;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.wishBtn:hover { background: #fff; color: var(--brown); }
+.wishBtn.wishlisted { color: #c0392b; }
+
+.info { padding: 0 2px; }
+
+.name {
+  font-size: 14px;
+  color: var(--brown);
+  margin-bottom: 6px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.price {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--brown);
+}
+.oldPrice {
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.discount {
+  font-size: 11px;
+  color: var(--gold);
+  font-weight: 500;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.stars {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+.ratingCount {
+  font-size: 11px;
+  color: var(--muted);
+}
