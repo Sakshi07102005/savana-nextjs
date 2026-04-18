@@ -1,4 +1,5 @@
 import { CartProvider } from '../context/CartContext';
+import { GoogleOAuthProvider } from '@react-oauth/google';
 import Navbar from '../components/Navbar';
 import Toast from '../components/Toast';
 import '../styles/globals.css';
@@ -16,12 +17,14 @@ export default function App({ Component, pageProps }) {
   }, [router]);
 
   return (
-    <CartProvider>
-      <Navbar />
-      <main className="page-enter" key={router.asPath}>
-        <Component {...pageProps} />
-      </main>
-      <Toast />
-    </CartProvider>
+    <GoogleOAuthProvider clientId={process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID}>
+      <CartProvider>
+        <Navbar />
+        <main className="page-enter" key={router.asPath}>
+          <Component {...pageProps} />
+        </main>
+        <Toast />
+      </CartProvider>
+    </GoogleOAuthProvider>
   );
 }

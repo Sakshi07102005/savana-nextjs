@@ -27,7 +27,7 @@ export default function CartPage() {
 
   const router = useRouter();
 
-  const handleCheckout = async () => {
+  const handleCheckout = () => {
     const token = localStorage.getItem("token");
     if (!token) {
       showToast("Please login first to checkout! 🛍️");
@@ -40,45 +40,8 @@ export default function CartPage() {
       return;
     }
 
-    try {
-      showToast("Creating order...");
-
-      // Some items may not have a valid mongo ID from the static frontend, we will make sure it has a valid 24 character hex
-      const validCartItems = cart.map((i, index) => ({
-        product: i._id || i.id ? String(i._id || i.id).padStart(24, '0').slice(-24) : "64b0f9f9e4b0000000000000",
-        name: i.name || `Product ${index}`,
-        qty: i.qty || 1,
-        price: i.price || 0,
-        img: i.img || ""
-      }));
-
-      const orderRes = await fetch("http://localhost:5000/api/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          orderItems: validCartItems,
-          shippingAddress: { street: "123 Savannah St", city: "NYC", postalCode: "10001", country: "USA" },
-          paymentMethod: "Stripe",
-          taxPrice: tax || 0,
-          shippingPrice: shipping || 0,
-          totalPrice: total || 0
-        })
-      });
-
-      const orderData = await orderRes.json();
-
-      if (orderData._id) {
-        router.push(`/checkout?orderId=${orderData._id}`);
-      } else {
-        showToast("Error creating order: " + (orderData.message || "Unknown error"));
-      }
-    } catch (e) {
-      console.error(e);
-      showToast("Network Error.");
-    }
+    // Redirect to the new shipping address page
+    router.push('/shipping');
   };
 
   return (

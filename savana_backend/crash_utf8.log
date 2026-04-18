@@ -1,0 +1,74 @@
+﻿node : C:\Users\Sakshi Son
+kul\OneDrive\Desktop\savan
+a-nextjs\savana_backend\no
+de_modules\stripe\cjs\stri
+pe.core.js:288
+At line:1 char:1
++ node server.js > 
+crash.log 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~
+    + CategoryInfo        
+      : NotSpecified: (C  
+  :\Users\Sakshi...ipe.   
+ core.js:288:String) [    
+], RemoteException
+    + FullyQualifiedError 
+   Id : NativeCommandErr  
+  or
+ 
+            throw new 
+Error('Neither apiKey nor 
+config.authenticator 
+provided');
+            ^
+
+Error: Neither apiKey nor 
+config.authenticator 
+provided
+    at 
+Stripe._setAuthenticator 
+(C:\Users\Sakshi Sonkul\On
+eDrive\Desktop\savana-next
+js\savana_backend\node_mod
+ules\stripe\cjs\stripe.cor
+e.js:288:19)
+    at new Stripe 
+(C:\Users\Sakshi Sonkul\On
+eDrive\Desktop\savana-next
+js\savana_backend\node_mod
+ules\stripe\cjs\stripe.cor
+e.js:179:14)
+    at StripeConstructor 
+(C:\Users\Sakshi Sonkul\On
+eDrive\Desktop\savana-next
+js\savana_backend\node_mod
+ules\stripe\cjs\stripe.cjs
+.node.js:13:16)
+    at Object.<anonymous> 
+(C:\Users\Sakshi Sonkul\On
+eDrive\Desktop\savana-next
+js\savana_backend\controll
+ers\orderController.js:2:3
+3)
+    at Module._compile (no
+de:internal/modules/cjs/lo
+ader:1804:14)
+    at Object..js (node:in
+ternal/modules/cjs/loader:
+1936:10)
+    at Module.load (node:i
+nternal/modules/cjs/loader
+:1525:32)
+    at Module._load (node:
+internal/modules/cjs/loade
+r:1327:12)
+    at 
+TracingChannel.traceSync (
+node:diagnostics_channel:3
+28:14)
+    at wrapModuleLoad (nod
+e:internal/modules/cjs/loa
+der:245:24)
+
+Node.js v24.13.1

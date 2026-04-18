@@ -1,5 +1,5 @@
 const Order = require('../models/Order');
-const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY || 'sk_test_dummy_key_keep_server_running_123');
 
 // @desc    Create new order
 // @route   POST /api/orders

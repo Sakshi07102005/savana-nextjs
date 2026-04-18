@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
+import { GoogleLogin } from '@react-oauth/google';
 import styles from '../styles/Login.module.css';
 
 export default function LoginPage() {
@@ -40,6 +41,28 @@ export default function LoginPage() {
       }
     } catch (err) {
       showToast('Network error, please try again.');
+    }
+  };
+
+  const handleGoogleAuth = async (credentialResponse) => {
+    try {
+      const res = await fetch('http://localhost:5000/api/users/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token: credentialResponse.credential })
+      });
+      const data = await res.json();
+
+      if (res.ok) {
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('userInfo', JSON.stringify(data));
+        showToast('Signed in with Google! ✨');
+        setTimeout(() => router.push('/cart'), 1000);
+      } else {
+        showToast(data.message || 'Google Sign-In failed');
+      }
+    } catch (err) {
+      showToast('Network error with Google verification.');
     }
   };
 
@@ -181,14 +204,15 @@ export default function LoginPage() {
                       Sign In →
                     </button>
                     <div className={styles.divider}><span>or continue with</span></div>
-                    <button
-                      type="button"
-                      className={styles.socialBtn}
-                      onClick={() => showToast('Google sign-in coming soon')}
-                      tabIndex={tab === 'login' ? 0 : -1}
-                    >
-                      <GoogleIcon /> Continue with Google
-                    </button>
+                    <div style={{ display: 'flex', justifyContent: 'center', marginTop: 16, marginBottom: 16 }}>
+                      <GoogleLogin 
+                        onSuccess={handleGoogleAuth}
+                        onError={() => showToast('Google login failed')}
+                        theme="outline"
+                        text="continue_with"
+                        shape="pill"
+                      />
+                    </div>
                     <p className={styles.switchText}>
                       Don't have an account?{' '}
                       <button type="button" className={styles.switchLink} onClick={() => switchTab('signup')}>

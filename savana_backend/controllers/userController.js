@@ -1,5 +1,7 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { OAuth2Client } = require('google-auth-library');
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
 const generateToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET || 'secret', {
@@ -117,4 +119,42 @@ const toggleWishlist = async (req, res, next) => {
     }
 };
 
-module.exports = { registerUser, authUser, getUserProfile, toggleWishlist };
+// @desc    Auth user with Google verify
+// @route   POST /api/users/google
+// @access  Public
+const googleAuth = async (req, res, next) => {
+    try {
+        const { token } = req.body;
+        
+        const ticket = await googleClient.verifyIdToken({
+            idToken: token,
+            audience: process.env.GOOGLE_CLIENT_ID,
+        });
+        
+        const payload = ticket.getPayload();
+        const { email, name } = payload;
+        
+        let user = await User.findOne({ email });
+        
+        if (!user) {
+            // Register them if they don't exist
+            // Provide a random password since they login via Google
+            const password = Math.random().toString(36).slice(-8) + Math.random().toString(36).slice(-8) + 'aA1!';
+            user = await User.create({ name, email, password });
+        }
+        
+        res.json({
+            _id: user._id,
+            name: user.name,
+            email: user.email,
+            isAdmin: user.isAdmin,
+            token: generateToken(user._id)
+        });
+        
+    } catch (error) {
+        res.status(401);
+        next(new Error('Invalid Google Token'));
+    }
+};
+
+module.exports = { registerUser, authUser, getUserProfile, toggleWishlist, googleAuth };

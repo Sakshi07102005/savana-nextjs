@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { useCart } from '../context/CartContext';
@@ -19,6 +19,24 @@ export default function ProfilePage() {
   const router = useRouter();
   const { wishlist, showToast } = useCart();
   const [activeTab, setActiveTab] = useState(router.query.tab || 'profile');
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    const userInfo = localStorage.getItem('userInfo');
+    if (userInfo) {
+      setUser(JSON.parse(userInfo));
+    } else {
+      router.push('/login');
+    }
+  }, [router]);
+
+  const handleSignout = () => {
+    localStorage.removeItem('userInfo');
+    localStorage.removeItem('token');
+    router.push('/login');
+  };
+
+  if (!user) return <div style={{ minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>Loading...</div>;
 
   return (
     <>
@@ -28,10 +46,10 @@ export default function ProfilePage() {
         {/* Sidebar */}
         <aside className={styles.sidebar}>
           <div className={styles.profileCard}>
-            <div className={styles.avatar}>A</div>
+            <div className={styles.avatar}>{user.name.charAt(0).toUpperCase()}</div>
             <div>
-              <p className={styles.name}>Aisha Kapoor</p>
-              <p className={styles.email}>aisha.k@email.com</p>
+              <p className={styles.name}>{user.name}</p>
+              <p className={styles.email}>{user.email}</p>
             </div>
           </div>
           <nav className={styles.nav}>
@@ -45,7 +63,7 @@ export default function ProfilePage() {
                 <span>{t.label}</span>
               </button>
             ))}
-            <button className={`${styles.navItem} ${styles.navSignout}`} onClick={() => router.push('/login')}>
+            <button className={`${styles.navItem} ${styles.navSignout}`} onClick={handleSignout}>
               <span>🚪</span><span>Sign Out</span>
             </button>
           </nav>
@@ -53,7 +71,7 @@ export default function ProfilePage() {
 
         {/* Content */}
         <div className={styles.content}>
-          {activeTab === 'profile' && <ProfileTab showToast={showToast} />}
+          {activeTab === 'profile' && <ProfileTab showToast={showToast} user={user} />}
           {activeTab === 'orders' && <OrdersTab />}
           {activeTab === 'wishlist' && <WishlistTab wishlist={wishlist} />}
           {activeTab === 'address' && <AddressTab showToast={showToast} />}
@@ -66,12 +84,15 @@ export default function ProfilePage() {
   );
 }
 
-function ProfileTab({ showToast }) {
+function ProfileTab({ showToast, user }) {
+  const [firstName, ...restName] = user.name.split(' ');
+  const lastName = restName.join(' ');
+
   return (
     <div className={styles.panel}>
       <h2 className={styles.panelTitle}>My Profile</h2>
       <div className={styles.formGrid}>
-        {[['First Name', 'Aisha'], ['Last Name', 'Kapoor'], ['Email', 'aisha.k@email.com'], ['Phone', '+91 98765 43210']].map(([label, val]) => (
+        {[['First Name', firstName], ['Last Name', lastName], ['Email', user.email], ['Phone', 'Not provided']].map(([label, val]) => (
           <div key={label} className={styles.formGroup}>
             <label className={styles.label}>{label}</label>
             <input defaultValue={val} className={styles.input} />
